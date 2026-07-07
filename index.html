@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التداول والألعاب الشاملة</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #f8fafc; padding: 20px; text-align: center; min-height: 100vh; }
+        .container { max-width: 600px; margin: auto; background: rgba(30, 41, 59, 0.7); padding: 30px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        h1 { margin-bottom: 20px; color: #38bdf8; font-size: 28px; text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+        h2, h3 { margin-bottom: 20px; color: #f43f5e; }
+        input, select, textarea { width: 100%; padding: 14px; margin: 12px 0; border-radius: 10px; border: 2px solid #475569; background: #1e293b; color: white; font-size: 16px; text-align: center; transition: 0.3s; }
+        input:focus, select:focus, textarea:focus { border-color: #38bdf8; outline: none; box-shadow: 0 0 10px rgba(56, 189, 248, 0.3); }
+        button { width: 100%; padding: 14px; background: linear-gradient(90deg, #0ea5e9, #2563eb); color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 17px; font-weight: bold; margin-top: 10px; transition: 0.3s; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4); }
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6); }
+        .hidden { display: none; }
+        
+        /* ألوان منصات التواصل الاجتماعي الأساسية */
+        .btn-facebook { background: #1877f2 !important; box-shadow: 0 4px 12px rgba(24, 119, 242, 0.4); }
+        .btn-twitter { background: #000000 !important; border: 1px solid #333; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+        .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) !important; box-shadow: 0 4px 12px rgba(220, 39, 67, 0.4); }
+        .btn-snapchat { background: #fffc00 !important; color: #000 !important; box-shadow: 0 4px 12px rgba(255, 252, 0, 0.4); }
+        .btn-whatsapp { background: #25d366 !important; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4); }
+        .btn-gmail { background: #ea4335 !important; box-shadow: 0 4px 12px rgba(234, 67, 53, 0.4); }
+
+        .trade-box { display: flex; gap: 15px; margin: 20px 0; }
+        .trade-btn { flex: 1; padding: 25px; font-size: 20px; border-radius: 12px; cursor: pointer; border: none; font-weight: bold; color: white; transition: 0.3s; }
+        .btn-buy { background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4); }
+        .btn-sell { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4); }
+        
+        /* قسم ببجي الملون المخصص */
+        .pubg-section { background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://peakpx.com'); background-size: cover; background-position: center; padding: 25px; border-radius: 15px; margin-top: 20px; border: 2px solid #eab308; box-shadow: 0 0 15px rgba(234, 179, 8, 0.4); }
+        
+        .preview-box img, .preview-box video { max-width: 100%; margin-top: 10px; border-radius: 10px; border: 2px solid #38bdf8; }
+        .item-card { background: #1e293b; padding: 20px; border-radius: 15px; margin-top: 15px; text-align: right; border: 1px solid #475569; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .social-group { background: rgba(15, 23, 42, 0.6); padding: 20px; border-radius: 15px; border: 1px dashed #38bdf8; margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 1. شاشة تسجيل الدخول الأولى -->
+    <div id="auth-screen">
+        <h1>🔐 بوابة تسجيل الدخول للمنصة</h1>
+        <p style="margin-bottom: 25px; color: #94a3b8;">يرجى تفعيل حسابك لتتمكن من تصفح العروض والخدمات</p>
+        <button class="btn-facebook" onclick="showVerification('Facebook')">🌐 الدخول بواسطة Facebook</button>
+        <button class="btn-gmail" onclick="showVerification('البريد الإلكتروني')">📧 الدخول بواسطة البريد الإلكتروني</button>
+    </div>
+
+    <!-- 2. شاشة التحقق وإدخال الكود المستلم -->
+    <div id="verify-screen" class="hidden">
+        <h2>تأكيد وإنشاء الحساب الآمن</h2>
+        <p id="verify-msg" style="color: #cbd5e1; margin-bottom: 15px;"></p>
+        <input type="text" id="user-identifier" placeholder="أدخل البريد الإلكتروني أو رابط حسابك المعني" required>
+        <button onclick="sendCode()">إرسال كود التفعيل المخصص</button>
+        
+        <div id="code-section" class="hidden">
+            <input type="text" id="verification-code" placeholder="أدخل كود التفعيل المستلم (4 أرقام)">
+            <button style="background: linear-gradient(90deg, #22c55e, #16a34a);" onclick="completeLogin()">تأكيد الحساب والدخول للموقع 🔓</button>
+        </div>
+    </div>
+
+    <!-- 3. شاشة خيار (شراء أم بيع) -->
+    <div id="action-screen" class="hidden">
+        <h1 style="color: #a855f7; text-shadow: 0 0 10px rgba(168, 85, 247, 0.4);">✨ مرحباً بك في المنصة الملونة!</h1>
+        <p style="color: #cbd5e1; font-weight: bold;">يرجى اختيار القسم المُراد الانتقال إليه:</p>
+        <div class="trade-box">
+            <button class="trade-btn btn-buy" onclick="showMainMarket('buy')">🛒 شراء شحن وألعاب</button>
+            <button class="trade-btn btn-sell" onclick="showMainMarket('sell')">📤 عرض حساب للبيع</button>
+        </div>
+    </div>
+
+    <!-- 4. السوق الرئيسي ولوحة التحكم الملونة -->
+    <div id="market-screen" class="hidden">
+        <h2 id="market-title" style="text-shadow: 0 0 10px rgba(244, 63, 94, 0.4);">قسم خدمات الألعاب والتداول</h2>
+        
+        <!-- وسائل التواصل الاجتماعي الرسمية متلونة بالكامل بطلبك -->
+        <div class="social-group">
+            <h3 style="color: #38bdf8; margin-bottom: 15px;">📢 شبكات التواصل الاجتماعي الرسمية لنا:</h3>
+            <button class="btn-whatsapp" onclick="window.open('https://wa.me', '_blank')">💬 مراسلة الدعم الفني عبر واتساب</button>
+            <button class="btn-instagram" onclick="window.open('https://instagram.com', '_blank')">📸 تابع حسابنا على إنستغرام</button>
+            <button class="btn-twitter" onclick="window.open('https://twitter.com', '_blank')">𝕏 تابع آخر أخبارنا على تويتر</button>
+            <button class="btn-snapchat" onclick="window.open('https://snapchat.com', '_blank')">👻 أضفنا وتواصل معنا على سناب شات</button>
+        </div>
+
+        <!-- قسم خاص بلعبة ببجي موبايل مصحوب بصورة تعبيرية ملونة خلفية -->
+        <div class="pubg-section">
+            <h2 style="color: #f59e0b; text-shadow: 0 2px 4px #000; margin: 0; font-size: 24px;">🎮 متجر ألعاب ومجوهرات PUBG MOBILE</h2>
+            <p style="text-shadow: 0 2px 4px #000; font-size: 14px; color: #f8fafc; font-weight: bold; margin-top: 5px;">أرخص شحن شدات ببجي، بيع حسابات ميثيك وكونكر تسليم فوري</p>
+        </div>
+
+        <!-- نموذج رفع المنتجات الملون -->
+        <div class="item-card" style="border: 2px dashed #a855f7; background: rgba(30, 41, 59, 0.5);">
+            <h3 style="color: #a855f7;">➕ إضافة عرض أو حساب جديد إلى المنصة</h3>
+            <input type="text" id="prod-title" placeholder="اسم المنتج (مثال: حساب ببجي ميثيك مشحون)">
+            <input type="number" id="prod-price" placeholder="السعر المطلوب (بالجنيه أو USDT)">
+            <textarea id="prod-desc" rows="3" placeholder="اكتب تفاصيل ومواصفات الحساب أو الخدمة بالكامل هنا..."></textarea>
+            
+            <label style="display:block; text-align:right; margin: 10px 5px 0 0; color:#38bdf8; font-weight: bold;">📸 ارفع لقطة شاشة أو فيديو لإثبات العرض:</label>
+            <input type="file" id="prod-media" accept="image/*,video/*" onchange="previewMedia()">
+            <div id="media-preview" class="preview-box"></div>
+            
+            <button style="background: linear-gradient(90deg, #a855f7, #ec4899); box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);" onclick="addNewItem()">🚀 انشر عرضك في السوق الآن</button>
+        </div>
+
+        <!-- المعرض المخصص للعروض الحالية -->
+        <h3 style="margin-top: 35px; text-align: right; color: #22c55e;">🛒 العروض المتوفرة حالياً للشراء:</h3>
+        <div id="items-container">
+            <!-- عرض افتراضي جاهز لببجي -->
+            <div class="item-card" style="border-left: 5px solid #eab308;">
+                <h4 style="color: #eab308;">🔥 حساب ببجي موبايل مشحون كونكر وميثيك قديم</h4>
+                <p style="font-weight: bold; margin: 5px 0;">💰 السعر: 1500 جنيه مصري</p>
+                <p style="color: #cbd5e1; font-size: 14px;">📋 تفاصيل: يحتوي على بدلات نادرة وأسلحة تطور جاهزة للتسليم الفوري للمشتري.</p>
+                <button style="background: linear-gradient(90deg, #22c55e, #16a34a);" onclick="showOrderForm('حساب ببجي كونكر ميثيك', 1500)">🛒 شراء واقتناء العرض الآن</button>
+            </div>
+        </div>
+        
+        <button style="background: #475569; margin-top: 25px; box-shadow: none;" onclick="goBackToActions()">⬅️ العودة للقائمة السابقة</button>
+    </div>
+
+    <!-- 5. نافذة طلب الشراء وبوابات الدفع (فودافون كاش، إنستا باي، بايبت) -->
+    <div id="order-screen" class="hidden">
+        <h2 style="color: #22c55e;">📝 استمارة شراء وتأكيد حجز العرض</h2>
+        <div class="item-card" style="text-align: center; background: #0f172a; border-color: #22c55e;">
+            <p id="order-details" style="font-size: 19px; font-weight: bold; color: #38bdf8;"></p>
+        </div>
+        
+        <input type="text" id="customer-name" placeholder="أدخل اسمك الثلاثي بالكامل" required>
+        <input type="tel" id="customer-phone" placeholder="أدخل رقم هاتف الواتساب الخاص بك" required>
+        
